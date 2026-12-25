@@ -15,11 +15,13 @@ export interface DocumentParser {
   parse(document: SourceDocument): Promise<ExtractedDocument>;
 }
 
-/** Case-insensitive media-type match. Parameters such as `;charset=binary` do not match. */
+/** Trimmed, case-insensitive media-type match. Parameters such as `;charset=binary` do not match. */
 export function parserSupportsMimeType(
   supportedMimeTypes: readonly string[],
   mimeType: string,
 ): boolean {
   const candidate = mimeType.trim().toLowerCase();
-  return supportedMimeTypes.some((supported) => supported.toLowerCase() === candidate);
+  return supportedMimeTypes.some(
+    (supported) => supported.trim().toLowerCase() === candidate,
+  );
 }

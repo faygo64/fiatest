@@ -55,3 +55,27 @@ export type {
 
 export { parserSupportsMimeType } from "./parser.ts";
 export type { DocumentParser } from "./parser.ts";
+
+export {
+  joinTextItems,
+  mapLiteParsePage,
+  mapPageError,
+  pdfPageIndexFromLiteParse,
+} from "./liteparse-map.ts";
+export type {
+  MapLayoutBlock,
+  MapLayoutCell,
+  MapPage,
+  MapPageError,
+  MapRect,
+  MapTextItem,
+} from "./liteparse-map.ts";
+
+export {
+  LiteParsePdfParser,
+  LITEPARSE_PDF_PARSER_NAME,
+  LITEPARSE_PDF_PARSER_VERSION,
+  PDF_MIME_TYPE,
+  liteParsePdfConfig,
+} from "./liteparse-pdf-parser.ts";
+export type { LiteParsePdfParserOptions } from "./liteparse-pdf-parser.ts";

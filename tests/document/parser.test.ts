@@ -35,6 +35,7 @@ describe("parser interface", () => {
     expect(mockParser.supports("application/pdfx")).toBe(false);
     expect(mockParser.supports("text/plain")).toBe(false);
     expect(parserSupportsMimeType(mockParser.supportedMimeTypes, "TEXT/PLAIN")).toBe(false);
+    expect(parserSupportsMimeType([" Application/PDF "], "application/pdf")).toBe(true);
   });
 
   it("parses asynchronously into the canonical extracted document", async () => {
