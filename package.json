@@ -8,7 +8,8 @@
     "dev": "node src/index.ts",
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "ingest": "node scripts/phase0/ingest-corpus.ts"
   },
   "dependencies": {
     "@llamaindex/liteparse": "2.26.0",

@@ -18,5 +18,8 @@ tmp/
 temp/
 *.log
 
+# Phase 0 extraction outputs
+outputs/
+
 # OS
 .DS_Store

@@ -14,6 +14,15 @@ export type MapRect = {
   height: number;
 };
 
+export type MapWordBox = {
+  text: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  confidence?: number;
+};
+
 export type MapTextItem = {
   text: string;
   x: number;
@@ -21,6 +30,7 @@ export type MapTextItem = {
   width: number;
   height: number;
   confidence?: number;
+  words?: readonly MapWordBox[];
 };
 
 export type MapLayoutCell = {
@@ -35,6 +45,8 @@ export type MapLayoutBlock = {
   level?: number;
   bbox?: MapRect;
   textItemIndices: readonly number[];
+  marker?: string;
+  ordered?: boolean;
   header?: readonly MapLayoutCell[];
   rows?: readonly (readonly MapLayoutCell[])[];
 };
@@ -90,6 +102,11 @@ function itemsShareLine(left: MapTextItem, right: MapTextItem): boolean {
  * Join text items in the given order.
  * Same-line items keep their wording and receive a single space only when
  * neither side already has whitespace. A line break becomes a newline.
+ *
+ * Corpus inspection showed native LiteParse items are usually whole lines.
+ * OCR items are often words or short phrases on the same baseline. Table
+ * cells can also split one source line across items, including a wrapped
+ * fragment such as "Ratin" then "g".
  */
 export function joinTextItems(items: readonly MapTextItem[]): string {
   const first = items[0];
@@ -205,6 +222,7 @@ function textLocation(
   text: string,
   bbox: MapRect | undefined,
   indices: readonly number[],
+  extraMetadata?: FormatMetadata,
 ): SourceLocation | undefined {
   const location = baseLocation(page);
   if (indices.length > 0) {
@@ -213,6 +231,7 @@ function textLocation(
   location.characterOffsets = { start: 0, end: text.length };
   const formatMetadata: FormatMetadata = {
     ...(provenanceMetadata(items) ?? {}),
+    ...(extraMetadata ?? {}),
   };
   const resolvedBbox = bbox ?? unionBbox(items);
   if (resolvedBbox !== undefined) {
@@ -247,19 +266,34 @@ function markReferenced(referenced: Set<number>, indices: readonly number[]): vo
   }
 }
 
+function listMetadata(block: MapLayoutBlock): FormatMetadata | undefined {
+  if (block.kind !== "list_item") {
+    return undefined;
+  }
+  const metadata: FormatMetadata = {};
+  if (block.marker !== undefined && block.marker.length > 0 && block.marker === block.marker.trim()) {
+    metadata.listMarker = block.marker;
+  }
+  if (typeof block.ordered === "boolean") {
+    metadata.listOrdered = block.ordered;
+  }
+  return Object.keys(metadata).length > 0 ? metadata : undefined;
+}
+
 function mapTextElement(
   page: MapPage,
   type: "paragraph" | "heading",
   indices: readonly number[],
   bbox: MapRect | undefined,
   level?: number,
+  extraMetadata?: FormatMetadata,
 ): DocumentElement | undefined {
   const items = resolveItems(page, indices);
   if (items.length === 0) {
     return undefined;
   }
   const text = joinTextItems(items);
-  const sourceLocation = textLocation(page, items, text, bbox, indices);
+  const sourceLocation = textLocation(page, items, text, bbox, indices, extraMetadata);
   if (type === "heading") {
     const resolvedLevel = headingLevel(level);
     return {
@@ -276,31 +310,167 @@ function mapTextElement(
   };
 }
 
-function mapCell(page: MapPage, cell: MapLayoutCell): TableCell {
-  const items = resolveItems(page, cell.textItemIndices);
-  const text = joinTextItems(items);
-  const sourceLocation = textLocation(page, items, text, cell.bbox, cell.textItemIndices);
+function rectCenter(rect: MapRect): { x: number; y: number } {
+  return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+}
+
+function containsPoint(rect: MapRect, x: number, y: number): boolean {
+  return x >= rect.x && x < rect.x + rect.width && y >= rect.y && y < rect.y + rect.height;
+}
+
+function wordBelongsToCell(word: MapWordBox, cellBbox: MapRect): boolean {
+  const center = rectCenter(word);
+  return containsPoint(cellBbox, center.x, center.y);
+}
+
+function wordAsItem(word: MapWordBox, parent: MapTextItem): MapTextItem {
   return {
-    text,
-    columnSpan: positiveSpan(cell.colspan),
-    rowSpan: positiveSpan(cell.rowspan),
-    ...(sourceLocation === undefined ? {} : { sourceLocation }),
+    text: word.text,
+    x: word.x,
+    y: word.y,
+    width: word.width,
+    height: word.height,
+    ...(typeof word.confidence === "number"
+      ? { confidence: word.confidence }
+      : typeof parent.confidence === "number"
+        ? { confidence: parent.confidence }
+        : {}),
   };
 }
 
-function mapTable(page: MapPage, block: MapLayoutBlock): DocumentElement | undefined {
-  const rows: TableRow[] = [];
-  if ((block.header?.length ?? 0) > 0) {
-    rows.push({ cells: (block.header ?? []).map((cell) => mapCell(page, cell)) });
-  }
-  for (const row of block.rows ?? []) {
-    if (row.length === 0) {
+type CellTextResolution = {
+  text: string;
+  items: MapTextItem[];
+  unresolvedSharedItem: boolean;
+};
+
+/**
+ * Reconstruct cell wording from text items.
+ * An item used by only one cell keeps its original text. An item shared by
+ * several cells is split with word boxes and the cell bounding box. LiteParse
+ * cell text is not used: on this corpus it rewrote wrapped fragments such as
+ * "Ratin" / "g" into "Ratin g".
+ */
+function resolveCellText(
+  page: MapPage,
+  cell: MapLayoutCell,
+  sharedIndices: ReadonlySet<number>,
+): CellTextResolution {
+  const fragments: MapTextItem[] = [];
+  const sourceItems: MapTextItem[] = [];
+  let unresolvedSharedItem = false;
+
+  for (const index of cell.textItemIndices) {
+    const item = page.textItems[index];
+    if (item === undefined) {
       continue;
     }
-    rows.push({ cells: row.map((cell) => mapCell(page, cell)) });
+    sourceItems.push(item);
+    if (!sharedIndices.has(index)) {
+      fragments.push(item);
+      continue;
+    }
+    const words = item.words ?? [];
+    if (cell.bbox === undefined || words.length === 0) {
+      unresolvedSharedItem = true;
+      continue;
+    }
+    for (const word of words) {
+      if (wordBelongsToCell(word, cell.bbox)) {
+        fragments.push(wordAsItem(word, item));
+      }
+    }
+  }
+
+  return {
+    text: joinTextItems(fragments),
+    items: sourceItems,
+    unresolvedSharedItem,
+  };
+}
+
+function mapCell(page: MapPage, cell: MapLayoutCell, sharedIndices: ReadonlySet<number>): {
+  cell: TableCell;
+  unresolvedSharedItem: boolean;
+} {
+  const resolved = resolveCellText(page, cell, sharedIndices);
+  const sourceLocation = textLocation(
+    page,
+    resolved.items,
+    resolved.text,
+    cell.bbox,
+    cell.textItemIndices,
+  );
+  return {
+    cell: {
+      text: resolved.text,
+      columnSpan: positiveSpan(cell.colspan),
+      rowSpan: positiveSpan(cell.rowspan),
+      ...(sourceLocation === undefined ? {} : { sourceLocation }),
+    },
+    unresolvedSharedItem: resolved.unresolvedSharedItem,
+  };
+}
+
+function collectSharedItemIndices(page: MapPage, blocks: readonly MapLayoutBlock[]): Set<number> {
+  const counts = new Map<number, number>();
+  const visit = (indices: readonly number[]): void => {
+    for (const index of indices) {
+      counts.set(index, (counts.get(index) ?? 0) + 1);
+    }
+  };
+  for (const block of blocks) {
+    if (!TABLE_KINDS.has(block.kind)) {
+      continue;
+    }
+    for (const cell of block.header ?? []) {
+      visit(cell.textItemIndices);
+    }
+    for (const row of block.rows ?? []) {
+      for (const cell of row) {
+        visit(cell.textItemIndices);
+      }
+    }
+  }
+  return new Set([...counts.entries()].filter(([, count]) => count > 1).map(([index]) => index));
+}
+
+function mapTable(
+  page: MapPage,
+  block: MapLayoutBlock,
+  sharedIndices: ReadonlySet<number>,
+): { element: DocumentElement | undefined; unresolvedSharedItem: boolean } {
+  const rows: TableRow[] = [];
+  let unresolvedSharedItem = false;
+
+  const mapRow = (cells: readonly MapLayoutCell[]): TableRow | undefined => {
+    if (cells.length === 0) {
+      return undefined;
+    }
+    const mappedCells = cells.map((cell) => {
+      const mapped = mapCell(page, cell, sharedIndices);
+      if (mapped.unresolvedSharedItem) {
+        unresolvedSharedItem = true;
+      }
+      return mapped.cell;
+    });
+    return { cells: mappedCells };
+  };
+
+  if ((block.header?.length ?? 0) > 0) {
+    const header = mapRow(block.header ?? []);
+    if (header !== undefined) {
+      rows.push(header);
+    }
+  }
+  for (const row of block.rows ?? []) {
+    const mapped = mapRow(row);
+    if (mapped !== undefined) {
+      rows.push(mapped);
+    }
   }
   if (rows.length === 0) {
-    return undefined;
+    return { element: undefined, unresolvedSharedItem };
   }
 
   const items = resolveItems(page, block.textItemIndices);
@@ -323,9 +493,12 @@ function mapTable(page: MapPage, block: MapLayoutBlock): DocumentElement | undef
   }
 
   return {
-    type: "table",
-    rows,
-    ...(withDefinedFields(location) === undefined ? {} : { sourceLocation: location }),
+    element: {
+      type: "table",
+      rows,
+      ...(withDefinedFields(location) === undefined ? {} : { sourceLocation: location }),
+    },
+    unresolvedSharedItem,
   };
 }
 
@@ -360,6 +533,66 @@ function blockBbox(page: MapPage, block: MapLayoutBlock): MapRect | undefined {
 
 function rectBottom(rect: MapRect): number {
   return rect.y + rect.height;
+}
+
+type IndexedItem = {
+  index: number;
+  item: MapTextItem;
+};
+
+function compareIndexedItems(left: IndexedItem, right: IndexedItem): number {
+  if (left.item.y !== right.item.y) {
+    return left.item.y - right.item.y;
+  }
+  if (left.item.x !== right.item.x) {
+    return left.item.x - right.item.x;
+  }
+  return left.index - right.index;
+}
+
+function visualLineGroups(page: MapPage, indices: readonly number[]): number[][] {
+  const indexed = indices
+    .map((index) => {
+      const item = page.textItems[index];
+      return item === undefined ? undefined : { index, item };
+    })
+    .filter((entry): entry is IndexedItem => entry !== undefined)
+    .sort(compareIndexedItems);
+
+  const lines: IndexedItem[][] = [];
+  for (const entry of indexed) {
+    const line = lines.find((candidate) => {
+      const first = candidate[0];
+      return first !== undefined && itemsShareLine(first.item, entry.item);
+    });
+    if (line === undefined) {
+      lines.push([entry]);
+    } else {
+      line.push(entry);
+    }
+  }
+
+  return lines.map((line) =>
+    [...line]
+      .sort((left, right) => {
+        if (left.item.x !== right.item.x) {
+          return left.item.x - right.item.x;
+        }
+        return left.index - right.index;
+      })
+      .map((entry) => entry.index),
+  );
+}
+
+function lineParagraphs(page: MapPage, indices: readonly number[]): DocumentElement[] {
+  const elements: DocumentElement[] = [];
+  for (const line of visualLineGroups(page, indices)) {
+    const element = mapTextElement(page, "paragraph", line, undefined);
+    if (element !== undefined) {
+      elements.push(element);
+    }
+  }
+  return elements;
 }
 
 type LeftoverRun = {
@@ -398,10 +631,6 @@ function leftoverRuns(page: MapPage, referenced: Set<number>): LeftoverRun[] {
   return runs;
 }
 
-function leftoverParagraphs(page: MapPage, referenced: Set<number>): DocumentElement[] {
-  return leftoverRuns(page, referenced).map((run) => run.element);
-}
-
 function compareLeftoverRuns(left: LeftoverRun, right: LeftoverRun): number {
   if (left.bbox !== undefined && right.bbox !== undefined) {
     if (left.bbox.y !== right.bbox.y) {
@@ -431,35 +660,63 @@ function insertionIndex(
   return blockBoxes.length;
 }
 
-function mapClassifiedBlock(page: MapPage, block: MapLayoutBlock): DocumentElement | undefined {
+function mapClassifiedBlock(
+  page: MapPage,
+  block: MapLayoutBlock,
+  sharedIndices: ReadonlySet<number>,
+): { element: DocumentElement | undefined; unresolvedSharedItem: boolean } {
   if (block.kind === "heading") {
-    return mapTextElement(page, "heading", block.textItemIndices, block.bbox, block.level);
+    return {
+      element: mapTextElement(page, "heading", block.textItemIndices, block.bbox, block.level),
+      unresolvedSharedItem: false,
+    };
   }
   if (PARAGRAPH_KINDS.has(block.kind)) {
-    return mapTextElement(page, "paragraph", block.textItemIndices, block.bbox);
+    return {
+      element: mapTextElement(
+        page,
+        "paragraph",
+        block.textItemIndices,
+        block.bbox,
+        undefined,
+        listMetadata(block),
+      ),
+      unresolvedSharedItem: false,
+    };
   }
   if (TABLE_KINDS.has(block.kind)) {
-    const table = mapTable(page, block);
-    if (table !== undefined) {
+    const table = mapTable(page, block, sharedIndices);
+    if (table.element !== undefined) {
       return table;
     }
-    return mapTextElement(page, "paragraph", block.textItemIndices, block.bbox);
+    return {
+      element: mapTextElement(page, "paragraph", block.textItemIndices, block.bbox),
+      unresolvedSharedItem: table.unresolvedSharedItem,
+    };
   }
   if (block.kind === "figure" && block.textItemIndices.length > 0) {
-    return mapTextElement(page, "paragraph", block.textItemIndices, block.bbox);
+    return {
+      element: mapTextElement(page, "paragraph", block.textItemIndices, block.bbox),
+      unresolvedSharedItem: false,
+    };
   }
-  return undefined;
+  return { element: undefined, unresolvedSharedItem: false };
 }
 
 function mergeLeftoversIntoBlocks(
   page: MapPage,
   blocks: readonly MapLayoutBlock[],
   referenced: Set<number>,
-): DocumentElement[] {
-  const mappedBlocks = blocks.map((block) => ({
-    bbox: blockBbox(page, block),
-    element: mapClassifiedBlock(page, block),
-  }));
+  sharedIndices: ReadonlySet<number>,
+): { elements: DocumentElement[]; unresolvedSharedItem: boolean } {
+  const mappedBlocks = blocks.map((block) => {
+    const mapped = mapClassifiedBlock(page, block, sharedIndices);
+    return {
+      bbox: blockBbox(page, block),
+      element: mapped.element,
+      unresolvedSharedItem: mapped.unresolvedSharedItem,
+    };
+  });
   const leftovers = leftoverRuns(page, referenced);
   const slots: LeftoverRun[][] = Array.from({ length: mappedBlocks.length + 1 }, () => []);
   for (const leftover of leftovers) {
@@ -474,23 +731,46 @@ function mergeLeftoversIntoBlocks(
   }
 
   const elements: DocumentElement[] = [];
+  let unresolvedSharedItem = false;
   for (let index = 0; index < mappedBlocks.length; index += 1) {
     for (const leftover of slots[index] ?? []) {
       elements.push(leftover.element);
     }
-    const mapped = mappedBlocks[index]?.element;
-    if (mapped !== undefined) {
-      elements.push(mapped);
+    const mapped = mappedBlocks[index];
+    if (mapped?.unresolvedSharedItem === true) {
+      unresolvedSharedItem = true;
+    }
+    if (mapped?.element !== undefined) {
+      elements.push(mapped.element);
     }
   }
   for (const leftover of slots[mappedBlocks.length] ?? []) {
     elements.push(leftover.element);
   }
-  return elements;
+  return { elements, unresolvedSharedItem };
 }
 
 function pageHasOcr(page: MapPage): boolean {
   return page.textItems.some(isOcrItem);
+}
+
+function pageWarning(page: MapPage, code: string, message: string): ExtractionMessage {
+  const location = withDefinedFields(baseLocation(page));
+  return {
+    code,
+    message,
+    ...(location === undefined ? {} : { sourceLocation: location }),
+  };
+}
+
+function unreferencedIndices(page: MapPage, referenced: ReadonlySet<number>): number[] {
+  const indices: number[] = [];
+  for (let index = 0; index < page.textItems.length; index += 1) {
+    if (!referenced.has(index) && page.textItems[index] !== undefined) {
+      indices.push(index);
+    }
+  }
+  return indices;
 }
 
 /** Map one LiteParse page onto canonical elements, including a page boundary. */
@@ -505,26 +785,50 @@ export function mapLiteParsePage(page: MapPage): MappedPage {
 
   const referenced = new Set<number>();
   const blocks = page.blocks ?? [];
+  const sharedIndices = collectSharedItemIndices(page, blocks);
 
   if (blocks.length === 0) {
     const indices = page.textItems.map((_, index) => index);
-    const fallback = leftoverParagraphs(page, new Set());
-    elements.push(...fallback);
+    elements.push(...lineParagraphs(page, indices));
     markReferenced(referenced, indices);
+    if (page.textItems.length > 0) {
+      warnings.push(
+        pageWarning(
+          page,
+          "block_structure_unavailable",
+          "Block-level structure was unavailable, so text items were grouped into visual lines.",
+        ),
+      );
+    }
   } else {
     for (const block of blocks) {
       collectReferenced(block, referenced);
     }
-    elements.push(...mergeLeftoversIntoBlocks(page, blocks, referenced));
+    const leftover = unreferencedIndices(page, referenced);
+    const merged = mergeLeftoversIntoBlocks(page, blocks, referenced, sharedIndices);
+    elements.push(...merged.elements);
+    if (leftover.length > 0) {
+      warnings.push(
+        pageWarning(
+          page,
+          "unreferenced_text_items",
+          "Some text items were not referenced by layout blocks and were emitted by structural fallback.",
+        ),
+      );
+    }
+    if (merged.unresolvedSharedItem) {
+      warnings.push(
+        pageWarning(
+          page,
+          "shared_text_item_unresolved",
+          "A text item was referenced by more than one table cell and could not be split from word boxes.",
+        ),
+      );
+    }
   }
 
   if (pageHasOcr(page)) {
-    const location = withDefinedFields(baseLocation(page));
-    warnings.push({
-      code: "ocr_derived_text",
-      message: "This page contains OCR-derived text.",
-      ...(location === undefined ? {} : { sourceLocation: location }),
-    });
+    warnings.push(pageWarning(page, "ocr_derived_text", "This page contains OCR-derived text."));
   }
 
   return { elements, warnings };

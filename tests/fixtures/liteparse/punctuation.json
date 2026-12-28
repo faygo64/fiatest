@@ -1,0 +1,9 @@
+{
+  "pageNum": 1,
+  "textItems": [
+    { "text": "He said “notice” and the period is 4–6 weeks — then stopped.", "x": 72, "y": 72, "width": 320, "height": 12 }
+  ],
+  "blocks": [
+    { "kind": "paragraph", "textItemIndices": [0] }
+  ]
+}

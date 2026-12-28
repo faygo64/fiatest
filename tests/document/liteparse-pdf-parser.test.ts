@@ -37,6 +37,16 @@ function paragraphTexts(document: ExtractedDocument): string[] {
 }
 
 describe("LiteParse PDF parser", () => {
+  it("declares the parser contract", () => {
+    expect(parser.name).toBe("liteparse");
+    expect(parser.version).toBe("2.26.0");
+    expect(parser.supportedMimeTypes).toEqual(["application/pdf"]);
+    expect(parser.supports("application/pdf")).toBe(true);
+    expect(parser.supports("Application/PDF")).toBe(true);
+    expect(parser.supports("application/pdf;charset=binary")).toBe(false);
+    expect(parser.supports(docxMimeType)).toBe(false);
+  });
+
   it("uses the verified LiteParse configuration", () => {
     const config = parser.resolvedConfig();
     expect(config.outputFormat).toBe(liteParsePdfConfig.outputFormat);
@@ -46,9 +56,13 @@ describe("LiteParse PDF parser", () => {
     expect(config.keepClippedText).toBe(true);
     expect(config.ocrEnabled).toBe(true);
     expect(config.ocrBackend).toBe("tesseract");
+    expect(config.ocrLanguage).toBe("eng");
     expect(config.continueOnPageError).toBe(true);
     expect(config.ocrFailureFatal).toBe(false);
     expect(config.quiet).toBe(true);
+    expect(config.extractImages).toBe(false);
+    expect(config.extractScreenshots).toBe(false);
+    expect(config.emitWordBoxes).toBe(true);
   });
 
   it("rejects an unsupported media type without reading the source", async () => {
@@ -154,6 +168,14 @@ describe("LiteParse PDF parser", () => {
     ).toEqual([{ pdfPageIndex: 0 }, { pdfPageIndex: 1 }]);
   });
 
+  it("repeats scanned OCR extraction with the same canonical text", async () => {
+    const source = await sourceFor("tests/fixtures/pdf/scanned.pdf");
+    const first = await parser.parse(source);
+    const second = await parser.parse(source);
+    expect(paragraphTexts(first)).toEqual(paragraphTexts(second));
+    expect(first.warnings.map((warning) => warning.code)).toEqual(second.warnings.map((warning) => warning.code));
+  }, 30_000);
+
   it("records OCR provenance on a scanned page", async () => {
     const extracted = await parser.parse(await sourceFor("tests/fixtures/pdf/scanned.pdf"));
     expect(extracted.status).toBe("success");
@@ -253,5 +275,47 @@ describe("LiteParse PDF parser", () => {
     });
     expect(failed.status).toBe("failed");
     expect(failed.errors[0]?.sourceLocation).toEqual({ pdfPageIndex: 0 });
+  });
+
+  it("rethrows unexpected programming errors from the parse seam", async () => {
+    const brokenParser = new LiteParsePdfParser({
+      parseBytes: async () => {
+        throw new TypeError("mapper exploded");
+      },
+    });
+
+    await expect(brokenParser.parse(await sourceFor("tests/fixtures/pdf/single-page.pdf"))).rejects.toThrow(
+      TypeError,
+    );
+  });
+
+  it("splits shared table items in the synthetic corpus without using reconstructed cell text", async () => {
+    const review = await parser.parse(
+      await sourceFor("tests/fixtures/synthetic-employment-corpus/DOC-002_performance_review.pdf"),
+    );
+    const plan = await parser.parse(
+      await sourceFor("tests/fixtures/synthetic-employment-corpus/DOC-009_performance_improvement_plan.pdf"),
+    );
+
+    const reviewTable = review.elements.find((element) => element.type === "table");
+    expect(reviewTable?.type).toBe("table");
+    if (reviewTable?.type !== "table") {
+      return;
+    }
+    const ratingCell = reviewTable.rows
+      .flatMap((row) => row.cells)
+      .find((cell) => cell.text === "Ratin\ng" || cell.text === "Ratin g" || cell.text === "Rating");
+    expect(ratingCell?.text).toBe("Ratin\ng");
+    expect(reviewTable.rows.flatMap((row) => row.cells.map((cell) => cell.text))).not.toContain("Ratin g");
+
+    const planTable = plan.elements.find((element) => element.type === "table");
+    expect(planTable?.type).toBe("table");
+    if (planTable?.type !== "table") {
+      return;
+    }
+    const headerRow = planTable.rows.find((row) => row.cells.some((cell) => cell.text === "Expectation"));
+    expect(headerRow?.cells.map((cell) => cell.text)).toEqual(["#", "Expectation", "Measure"]);
+    expect(extractedDocumentSchema.parse(review)).toEqual(review);
+    expect(extractedDocumentSchema.parse(plan)).toEqual(plan);
   });
 });

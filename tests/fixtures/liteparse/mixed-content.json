@@ -1,0 +1,19 @@
+{
+  "pageNum": 1,
+  "textItems": [
+    { "text": "Native heading on mixed page.", "x": 72, "y": 72, "width": 180, "height": 12 },
+    {
+      "text": "Scanned insert: the warning was issued on 4 May 2026.",
+      "x": 72,
+      "y": 140,
+      "width": 280,
+      "height": 12,
+      "confidence": 0.91
+    }
+  ],
+  "blocks": [
+    { "kind": "paragraph", "textItemIndices": [0] },
+    { "kind": "figure", "textItemIndices": [] },
+    { "kind": "paragraph", "textItemIndices": [1] }
+  ]
+}

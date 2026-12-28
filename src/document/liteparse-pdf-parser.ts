@@ -15,7 +15,12 @@ export const LITEPARSE_PDF_PARSER_NAME = "liteparse";
 export const LITEPARSE_PDF_PARSER_VERSION = "2.26.0";
 export const PDF_MIME_TYPE = "application/pdf";
 
-/** Verified Phase 0 LiteParse settings. Markdown is unused. */
+/**
+ * Verified Phase 0 LiteParse settings. Markdown is unused.
+ * `emitWordBoxes` is additional: LiteParse 2.26.0 can assign one text item to
+ * more than one table cell, and word boxes are required to split that wording
+ * without using reconstructed cell text.
+ */
 export const liteParsePdfConfig = {
   outputFormat: "json",
   extractBlocks: true,
@@ -24,9 +29,13 @@ export const liteParsePdfConfig = {
   keepClippedText: true,
   ocrEnabled: true,
   ocrBackend: "tesseract",
+  ocrLanguage: "eng",
   continueOnPageError: true,
   ocrFailureFatal: false,
   quiet: true,
+  extractImages: false,
+  extractScreenshots: false,
+  emitWordBoxes: true,
 } as const;
 
 export type LiteParsePdfParserOptions = {
@@ -119,6 +128,18 @@ function toMapPage(page: ParseResult["pages"][number]): MapPage {
       width: item.width,
       height: item.height,
       ...(typeof item.confidence === "number" ? { confidence: item.confidence } : {}),
+      ...(item.words === undefined
+        ? {}
+        : {
+            words: item.words.map((word) => ({
+              text: word.text,
+              x: word.x,
+              y: word.y,
+              width: word.width,
+              height: word.height,
+              ...(typeof word.confidence === "number" ? { confidence: word.confidence } : {}),
+            })),
+          }),
     })),
     ...(page.blocks === undefined
       ? {}
@@ -128,11 +149,22 @@ function toMapPage(page: ParseResult["pages"][number]): MapPage {
             ...(block.level === undefined ? {} : { level: block.level }),
             ...(block.bbox === undefined ? {} : { bbox: block.bbox }),
             textItemIndices: block.textItemIndices,
+            ...(block.marker === undefined ? {} : { marker: block.marker }),
+            ...(block.ordered === undefined ? {} : { ordered: block.ordered }),
             ...(block.header === undefined ? {} : { header: block.header }),
             ...(block.rows === undefined ? {} : { rows: block.rows }),
           })),
         }),
   };
+}
+
+function isProgrammingError(error: unknown): boolean {
+  return (
+    error instanceof TypeError ||
+    error instanceof ReferenceError ||
+    error instanceof RangeError ||
+    error instanceof SyntaxError
+  );
 }
 
 function classifyParseError(error: unknown): ExtractionMessage {
@@ -148,6 +180,34 @@ function classifyParseError(error: unknown): ExtractionMessage {
     code: "parse_failed",
     message: message.length > 0 ? message : "The PDF could not be parsed.",
   };
+}
+
+function missingPageErrors(result: ParseResult): ExtractionMessage[] {
+  const seen = new Set<number>();
+  for (const page of result.pages) {
+    const pageIndex = page.pageNum - 1;
+    if (pageIndex >= 0) {
+      seen.add(pageIndex);
+    }
+  }
+  for (const error of result.pageErrors) {
+    const pageIndex = error.pageNum - 1;
+    if (pageIndex >= 0) {
+      seen.add(pageIndex);
+    }
+  }
+
+  const missing: ExtractionMessage[] = [];
+  for (let pageIndex = 0; pageIndex < result.totalPages; pageIndex += 1) {
+    if (!seen.has(pageIndex)) {
+      missing.push({
+        code: "page_unreadable",
+        message: `Page ${pageIndex + 1} was not returned by the parser.`,
+        sourceLocation: { pdfPageIndex: pageIndex },
+      });
+    }
+  }
+  return missing;
 }
 
 /**
@@ -215,6 +275,9 @@ export class LiteParsePdfParser implements DocumentParser {
     try {
       result = await this.#parseBytes(bytes);
     } catch (error) {
+      if (isProgrammingError(error)) {
+        throw error;
+      }
       return failedDocument(document, parser, extractedAt, classifyParseError(error));
     }
 
@@ -226,7 +289,7 @@ export class LiteParsePdfParser implements DocumentParser {
       warnings.push(...mapped.warnings);
     }
 
-    const errors = result.pageErrors.map(mapPageError);
+    const errors = [...result.pageErrors.map(mapPageError), ...missingPageErrors(result)];
     const status = statusFor(errors, hasRecoveredText(elements));
 
     return extractedDocumentSchema.parse({

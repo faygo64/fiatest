@@ -1,0 +1,2653 @@
+{
+  "schema_version": "1.0",
+  "corpus": "synthetic-employment-corpus",
+  "principle": "Records what the documents establish. Disputed matters are stated as each person's account and are not resolved.",
+  "conventions": {
+    "dates": "ISO 8601. Local times are New Zealand time. The DOC-012c export is UTC; NZST (UTC+12) applies on 17-18/09/2026.",
+    "event_date.kind": {
+      "exact": "one date",
+      "range": "between start and end",
+      "approximate": "stated loosely",
+      "disputed": "date given, but time or details contested",
+      "unknown": "only a bound, or nothing, is established"
+    },
+    "event_date.basis": {
+      "explicit": "stated in a source",
+      "inferred": "worked out; see derivation"
+    },
+    "status": {
+      "recorded": "documented and not contested",
+      "corroborated": "supported by sources independent of each other",
+      "asserted": "rests on a claim or second-hand report",
+      "partly_disputed": "the event is accepted or evidenced but details are contested",
+      "disputed": "whether it happened, or its central character, is contested"
+    },
+    "tier": {
+      "core": "a chronology should include it",
+      "supporting": "useful; reasonable to merge with a related event",
+      "context": "background"
+    },
+    "source.role": [
+      "supports",
+      "disputes",
+      "qualifies",
+      "corrects",
+      "superseded"
+    ],
+    "written_before_event": "True where the record only plans or schedules the event; it does not by itself show the event happened.",
+    "quotes": "Exact substrings of the Markdown files, including any formatting characters.",
+    "document_date": "Date the cited record was created or sent; null if not stated. Separate from event_date."
+  },
+  "deliberately_excluded": [
+    "Forklift return, trial evacuation and kitchen fridge (DOC-011)",
+    "EAP offer",
+    "Return of company property deadline and final pay processing (administrative)",
+    "Clauses of the agreement that are terms, not events"
+  ],
+  "records": [
+    {
+      "record_id": "DOC-001",
+      "doc_id": "DOC-001",
+      "filename": "DOC-001_employment_agreement_extracts.md",
+      "author": "Harbour Systems Limited",
+      "document_date": "2024-03-04",
+      "document_time": null,
+      "document_date_basis": "date of agreement"
+    },
+    {
+      "record_id": "DOC-002",
+      "doc_id": "DOC-002",
+      "filename": "DOC-002_performance_review.md",
+      "author": "Sarah Mitchell / Daniel Reeves",
+      "document_date": "2026-06-29",
+      "document_time": null,
+      "document_date_basis": "signature date",
+      "note": "Creation date not stated."
+    },
+    {
+      "record_id": "DOC-003",
+      "doc_id": "DOC-003",
+      "filename": "DOC-003_initial_concerns_email.md",
+      "author": "Sarah Mitchell",
+      "document_date": "2026-07-21",
+      "document_time": "17:12",
+      "document_date_basis": "sent"
+    },
+    {
+      "record_id": "DOC-004a",
+      "doc_id": "DOC-004",
+      "filename": "DOC-004_reply_email_chain.md",
+      "author": "Daniel Reeves",
+      "document_date": "2026-07-22",
+      "document_time": "08:47",
+      "document_date_basis": "sent"
+    },
+    {
+      "record_id": "DOC-004b",
+      "doc_id": "DOC-004",
+      "filename": "DOC-004_reply_email_chain.md",
+      "author": "Sarah Mitchell",
+      "document_date": "2026-07-22",
+      "document_time": "09:03",
+      "document_date_basis": "sent"
+    },
+    {
+      "record_id": "DOC-005a",
+      "doc_id": "DOC-005",
+      "filename": "DOC-005_internal_hr_correspondence.md",
+      "author": "Sarah Mitchell",
+      "document_date": "2026-07-27",
+      "document_time": "08:20",
+      "document_date_basis": "sent"
+    },
+    {
+      "record_id": "DOC-005b",
+      "doc_id": "DOC-005",
+      "filename": "DOC-005_internal_hr_correspondence.md",
+      "author": "Emma Walsh",
+      "document_date": "2026-07-27",
+      "document_time": "14:41",
+      "document_date_basis": "sent"
+    },
+    {
+      "record_id": "DOC-006",
+      "doc_id": "DOC-006",
+      "filename": "DOC-006_meeting_invitation.md",
+      "author": "Sarah Mitchell",
+      "document_date": "2026-07-29",
+      "document_time": "11:15",
+      "document_date_basis": "sent"
+    },
+    {
+      "record_id": "DOC-007",
+      "doc_id": "DOC-007",
+      "filename": "DOC-007_meeting_notes.md",
+      "author": "Sarah Mitchell",
+      "document_date": "2026-08-06",
+      "document_time": null,
+      "document_date_basis": "date prepared"
+    },
+    {
+      "record_id": "DOC-008a",
+      "doc_id": "DOC-008",
+      "filename": "DOC-008_follow_up_emails.md",
+      "author": "Daniel Reeves",
+      "document_date": "2026-08-07",
+      "document_time": "16:56",
+      "document_date_basis": "sent"
+    },
+    {
+      "record_id": "DOC-008b",
+      "doc_id": "DOC-008",
+      "filename": "DOC-008_follow_up_emails.md",
+      "author": "Sarah Mitchell",
+      "document_date": "2026-08-10",
+      "document_time": "09:30",
+      "document_date_basis": "sent"
+    },
+    {
+      "record_id": "DOC-009",
+      "doc_id": "DOC-009",
+      "filename": "DOC-009_performance_improvement_plan.md",
+      "author": "Harbour Systems Limited",
+      "document_date": "2026-08-12",
+      "document_time": null,
+      "document_date_basis": "draft issued",
+      "note": "Signed 2026-08-14 and includes a comment added that day."
+    },
+    {
+      "record_id": "DOC-010a",
+      "doc_id": "DOC-010",
+      "filename": "DOC-010_pip_check_in_notes.md",
+      "author": "Sarah Mitchell",
+      "document_date": "2026-09-03",
+      "document_time": null,
+      "document_date_basis": "entry added"
+    },
+    {
+      "record_id": "DOC-010b",
+      "doc_id": "DOC-010",
+      "filename": "DOC-010_pip_check_in_notes.md",
+      "author": "Sarah Mitchell",
+      "document_date": "2026-09-11",
+      "document_time": null,
+      "document_date_basis": "entry added"
+    },
+    {
+      "record_id": "DOC-011",
+      "doc_id": "DOC-011",
+      "filename": "DOC-011_weekly_ops_update.md",
+      "author": "Daniel Reeves",
+      "document_date": "2026-09-17",
+      "document_time": "16:08",
+      "document_date_basis": "sent"
+    },
+    {
+      "record_id": "DOC-012a",
+      "doc_id": "DOC-012",
+      "filename": "DOC-012_incident_email_thread.md",
+      "author": "Accounts, Northfield Grocers",
+      "document_date": "2026-09-21",
+      "document_time": "08:15",
+      "document_date_basis": "sent"
+    },
+    {
+      "record_id": "DOC-012b",
+      "doc_id": "DOC-012",
+      "filename": "DOC-012_incident_email_thread.md",
+      "author": "Sarah Mitchell",
+      "document_date": "2026-09-21",
+      "document_time": "10:47",
+      "document_date_basis": "sent"
+    },
+    {
+      "record_id": "DOC-012c",
+      "doc_id": "DOC-012",
+      "filename": "DOC-012_incident_email_thread.md",
+      "author": "James Patel",
+      "document_date": "2026-09-22",
+      "document_time": "15:25",
+      "document_date_basis": "sent",
+      "note": "Embeds a system export with UTC timestamps."
+    },
+    {
+      "record_id": "DOC-013a",
+      "doc_id": "DOC-013",
+      "filename": "DOC-013_investigation_meeting_invitation.md",
+      "author": "Emma Walsh",
+      "document_date": "2026-09-23",
+      "document_time": null,
+      "document_date_basis": "letter date"
+    },
+    {
+      "record_id": "DOC-013b",
+      "doc_id": "DOC-013",
+      "filename": "DOC-013_investigation_meeting_invitation.md",
+      "author": "Emma Walsh",
+      "document_date": "2026-09-25",
+      "document_time": "11:02",
+      "document_date_basis": "sent"
+    },
+    {
+      "record_id": "DOC-014a",
+      "doc_id": "DOC-014",
+      "filename": "DOC-014_witness_interview_notes.md",
+      "author": "Emma Walsh",
+      "document_date": "2026-09-29",
+      "document_time": null,
+      "document_date_basis": "typed up"
+    },
+    {
+      "record_id": "DOC-014b",
+      "doc_id": "DOC-014",
+      "filename": "DOC-014_witness_interview_notes.md",
+      "author": "James Patel",
+      "document_date": "2026-09-30",
+      "document_time": "08:12",
+      "document_date_basis": "sent"
+    },
+    {
+      "record_id": "DOC-015",
+      "doc_id": "DOC-015",
+      "filename": "DOC-015_disciplinary_meeting_notes.md",
+      "author": "Emma Walsh",
+      "document_date": null,
+      "document_time": null,
+      "document_date_basis": "not stated",
+      "note": "Records a meeting of 2026-10-01; the date the notes were written is not stated."
+    },
+    {
+      "record_id": "DOC-016",
+      "doc_id": "DOC-016",
+      "filename": "DOC-016_employee_written_response.md",
+      "author": "Daniel Reeves",
+      "document_date": "2026-10-05",
+      "document_time": "16:38",
+      "document_date_basis": "sent"
+    },
+    {
+      "record_id": "DOC-017",
+      "doc_id": "DOC-017",
+      "filename": "DOC-017_preliminary_findings_letter.md",
+      "author": "Sarah Mitchell",
+      "document_date": "2026-10-09",
+      "document_time": null,
+      "document_date_basis": "letter date"
+    },
+    {
+      "record_id": "DOC-018",
+      "doc_id": "DOC-018",
+      "filename": "DOC-018_termination_letter.md",
+      "author": "Sarah Mitchell",
+      "document_date": "2026-10-20",
+      "document_time": null,
+      "document_date_basis": "letter date"
+    },
+    {
+      "record_id": "DOC-019a",
+      "doc_id": "DOC-019",
+      "filename": "DOC-019_post_termination_correspondence.md",
+      "author": "Rebecca Tane",
+      "document_date": "2026-11-06",
+      "document_time": null,
+      "document_date_basis": "letter date"
+    },
+    {
+      "record_id": "DOC-019b",
+      "doc_id": "DOC-019",
+      "filename": "DOC-019_post_termination_correspondence.md",
+      "author": "Emma Walsh",
+      "document_date": "2026-11-11",
+      "document_time": "15:17",
+      "document_date_basis": "sent"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "E01",
+      "tier": "context",
+      "event_type": "agreement",
+      "event_date": {
+        "kind": "exact",
+        "start": "2024-03-04",
+        "end": "2024-03-04",
+        "basis": "explicit"
+      },
+      "status": "recorded",
+      "description": "An individual employment agreement between Harbour Systems and Daniel Reeves is dated.",
+      "people": [
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-001",
+          "doc_id": "DOC-001",
+          "document_date": "2024-03-04",
+          "role": "supports",
+          "quote": "**Date of agreement:** 04/03/2024",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E02",
+      "tier": "context",
+      "event_type": "employment_start",
+      "event_date": {
+        "kind": "exact",
+        "start": "2024-03-18",
+        "end": "2024-03-18",
+        "basis": "explicit"
+      },
+      "status": "recorded",
+      "description": "Daniel Reeves' employment as Operations Manager commences (commencement date as set in the agreement).",
+      "people": [
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-001",
+          "doc_id": "DOC-001",
+          "document_date": "2024-03-04",
+          "role": "supports",
+          "quote": "2.2 Employment commences on 18/03/2024.",
+          "written_before_event": true
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": [
+        "The only source is forward-looking; DOC-016 refers to two and a half years' service, which is consistent."
+      ]
+    },
+    {
+      "event_id": "E03",
+      "tier": "context",
+      "event_type": "circumstance",
+      "event_date": {
+        "kind": "approximate",
+        "start": "2026-05-01",
+        "end": "2026-05-31",
+        "basis": "explicit",
+        "derivation": "'since May'"
+      },
+      "status": "asserted",
+      "description": "The operations team has been a coordinator short since May 2026.",
+      "people": [
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-002",
+          "doc_id": "DOC-002",
+          "document_date": "2026-06-29",
+          "role": "supports",
+          "quote": "We are also a coordinator short since May.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E04",
+      "tier": "core",
+      "event_type": "meeting",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-06-24",
+        "end": "2026-06-24",
+        "basis": "explicit"
+      },
+      "status": "recorded",
+      "description": "Mid-year performance review meeting; overall rating 3 (meets expectations), with Reporting and administration rated 2.",
+      "people": [
+        "Daniel Reeves",
+        "Sarah Mitchell"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-002",
+          "doc_id": "DOC-002",
+          "document_date": "2026-06-29",
+          "role": "supports",
+          "quote": "| **Review meeting held** | 24/06/2026 |",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-002",
+          "doc_id": "DOC-002",
+          "document_date": "2026-06-29",
+          "role": "supports",
+          "quote": "**Overall: 3 – Meets expectations**",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-002",
+          "doc_id": "DOC-002",
+          "document_date": "2026-06-29",
+          "role": "supports",
+          "quote": "| Reporting and administration | 2 |",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": [
+        "The review was signed on 29/06/2026, five days after the meeting; signature is not a separate meeting."
+      ]
+    },
+    {
+      "event_id": "E06",
+      "tier": "supporting",
+      "event_type": "incident",
+      "event_date": {
+        "kind": "range",
+        "start": "2026-07-17",
+        "end": "2026-07-18",
+        "basis": "inferred",
+        "derivation": "'last week's Saturday roster' and 'on Friday night', read from 21/07/2026"
+      },
+      "status": "partly_disputed",
+      "description": "There were gaps in a Saturday roster and James Patel made calls about cover on the Friday night.",
+      "people": [
+        "Daniel Reeves",
+        "Sarah Mitchell",
+        "James Patel"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-003",
+          "doc_id": "DOC-003",
+          "document_date": "2026-07-21",
+          "role": "supports",
+          "quote": "There were gaps in last week's Saturday roster and James ended up ringing around on Friday night.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-004a",
+          "doc_id": "DOC-004",
+          "document_date": "2026-07-22",
+          "role": "disputes",
+          "quote": "The roster gap was two people calling in sick after it was published.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [
+        {
+          "point": "Cause of the gap",
+          "accounts": [
+            {
+              "by": "Sarah Mitchell",
+              "account": "Raised as a performance concern; later states no standby cover was arranged.",
+              "records": [
+                "DOC-003"
+              ]
+            },
+            {
+              "by": "Daniel Reeves",
+              "account": "Two people called in sick after publication.",
+              "records": [
+                "DOC-004a"
+              ]
+            }
+          ]
+        }
+      ],
+      "ambiguities": [
+        "'Last week' is read as the calendar week 13-19/07/2026. A looser reading could mean an earlier Saturday."
+      ]
+    },
+    {
+      "event_id": "E05",
+      "tier": "core",
+      "event_type": "communication",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-07-21",
+        "end": "2026-07-21",
+        "basis": "explicit",
+        "time": "17:12"
+      },
+      "status": "recorded",
+      "description": "Sarah Mitchell emails Daniel Reeves raising late or missing weekly reports, Saturday roster gaps and a missed Coastline quarterly review, and asks to meet.",
+      "people": [
+        "Sarah Mitchell",
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-003",
+          "doc_id": "DOC-003",
+          "document_date": "2026-07-21",
+          "role": "supports",
+          "quote": "The weekly ops report has been late or missing a few times since our review.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-003",
+          "doc_id": "DOC-003",
+          "document_date": "2026-07-21",
+          "role": "supports",
+          "quote": "I understand the Coastline quarterly review didn't go ahead.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E07",
+      "tier": "supporting",
+      "event_type": "incident",
+      "event_date": {
+        "kind": "unknown",
+        "start": null,
+        "end": "2026-07-21",
+        "basis": "inferred",
+        "derivation": "Raised as already past on 21/07/2026"
+      },
+      "status": "disputed",
+      "description": "A scheduled Coastline quarterly review did not take place as planned.",
+      "people": [
+        "Daniel Reeves",
+        "Sarah Mitchell"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-003",
+          "doc_id": "DOC-003",
+          "document_date": "2026-07-21",
+          "role": "supports",
+          "quote": "I understand the Coastline quarterly review didn't go ahead.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-004a",
+          "doc_id": "DOC-004",
+          "document_date": "2026-07-22",
+          "role": "qualifies",
+          "quote": "The Coastline review was moved at their request, not cancelled.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [
+        {
+          "point": "Whether it was cancelled or moved",
+          "accounts": [
+            {
+              "by": "Sarah Mitchell",
+              "account": "It did not go ahead.",
+              "records": [
+                "DOC-003"
+              ]
+            },
+            {
+              "by": "Daniel Reeves",
+              "account": "Moved at Coastline's request, not cancelled.",
+              "records": [
+                "DOC-004a"
+              ]
+            }
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E08",
+      "tier": "core",
+      "event_type": "meeting",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-07-23",
+        "end": "2026-07-23",
+        "basis": "inferred",
+        "time": "about 14:00",
+        "derivation": "'Two o'clock tomorrow' sent 22/07; 'last Thursday' written 27/07"
+      },
+      "status": "corroborated",
+      "description": "Sarah Mitchell and Daniel Reeves meet informally about reporting and other matters.",
+      "people": [
+        "Sarah Mitchell",
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-004b",
+          "doc_id": "DOC-004",
+          "document_date": "2026-07-22",
+          "role": "supports",
+          "quote": "Two o'clock tomorrow works. My office.",
+          "written_before_event": true
+        },
+        {
+          "record_id": "DOC-005a",
+          "doc_id": "DOC-005",
+          "document_date": "2026-07-27",
+          "role": "supports",
+          "quote": "I sat down with Daniel last Thursday about reporting and a couple of other things.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": [
+        "2:00 pm is the arranged time; the actual start time is not recorded.",
+        "No contemporaneous note of the content exists in the corpus. Daniel gives no account of this meeting."
+      ]
+    },
+    {
+      "event_id": "E09",
+      "tier": "supporting",
+      "event_type": "communication",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-07-27",
+        "end": "2026-07-27",
+        "basis": "explicit",
+        "time": "08:20"
+      },
+      "status": "recorded",
+      "description": "Sarah Mitchell seeks HR advice about Daniel Reeves, and Emma Walsh replies the same day advising a structured discussion short of a formal plan.",
+      "people": [
+        "Sarah Mitchell",
+        "Emma Walsh",
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-005a",
+          "doc_id": "DOC-005",
+          "document_date": "2026-07-27",
+          "role": "supports",
+          "quote": "Can I get your advice?",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-005b",
+          "doc_id": "DOC-005",
+          "document_date": "2026-07-27",
+          "role": "supports",
+          "quote": "I'd suggest a more structured discussion next, still short of a formal plan.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E10",
+      "tier": "supporting",
+      "event_type": "communication",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-07-29",
+        "end": "2026-07-29",
+        "basis": "explicit",
+        "time": "11:15"
+      },
+      "status": "recorded",
+      "description": "Sarah Mitchell invites Daniel Reeves to a non-disciplinary performance discussion on 05/08/2026 and says a support person may attend.",
+      "people": [
+        "Sarah Mitchell",
+        "Daniel Reeves",
+        "Emma Walsh"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-006",
+          "doc_id": "DOC-006",
+          "document_date": "2026-07-29",
+          "role": "supports",
+          "quote": "**Invitation sent:** Wednesday 29/07/2026 11:15 am",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-006",
+          "doc_id": "DOC-006",
+          "document_date": "2026-07-29",
+          "role": "supports",
+          "quote": "It is not a disciplinary meeting.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": [
+        "The invitation says examples will be sent beforehand; no document shows whether they were."
+      ]
+    },
+    {
+      "event_id": "E12",
+      "tier": "supporting",
+      "event_type": "conversation",
+      "event_date": {
+        "kind": "unknown",
+        "start": null,
+        "end": "2026-08-04",
+        "basis": "inferred",
+        "derivation": "Referred to on 05/08 as an earlier discussion"
+      },
+      "status": "asserted",
+      "description": "Sarah Mitchell and Daniel Reeves had earlier talked about standby cover when discussing the carrier review.",
+      "people": [
+        "Sarah Mitchell",
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-007",
+          "doc_id": "DOC-007",
+          "document_date": "2026-08-06",
+          "role": "supports",
+          "quote": "which we had talked about when we last discussed the carrier review",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": [
+        "May or may not be the 23/07 meeting; no document establishes this."
+      ]
+    },
+    {
+      "event_id": "E11",
+      "tier": "core",
+      "event_type": "meeting",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-08-05",
+        "end": "2026-08-05",
+        "basis": "explicit",
+        "time": "10:00 to about 10:50",
+        "derivation": "Scheduled date in DOC-006; 'Yesterday' in DOC-007 (06/08); 'Wednesday' in DOC-008a (07/08)"
+      },
+      "status": "partly_disputed",
+      "description": "Performance discussion meeting about reporting, rostering, carrier reviews and resourcing.",
+      "people": [
+        "Sarah Mitchell",
+        "Daniel Reeves",
+        "Emma Walsh"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-006",
+          "doc_id": "DOC-006",
+          "document_date": "2026-07-29",
+          "role": "supports",
+          "quote": "**When:** Wednesday 05/08/2026, 10:00 am – 11:00 am",
+          "written_before_event": true
+        },
+        {
+          "record_id": "DOC-007",
+          "doc_id": "DOC-007",
+          "document_date": "2026-08-06",
+          "role": "supports",
+          "quote": "**Meeting:** Yesterday, Meeting Room 2",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-007",
+          "doc_id": "DOC-007",
+          "document_date": "2026-08-06",
+          "role": "disputes",
+          "quote": "Daniel accepted reports had been late on several occasions.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-007",
+          "doc_id": "DOC-007",
+          "document_date": "2026-08-06",
+          "role": "disputes",
+          "quote": "I told Daniel that if there was not a clear improvement we would move to a formal performance improvement plan.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-007",
+          "doc_id": "DOC-007",
+          "document_date": "2026-08-06",
+          "role": "disputes",
+          "quote": "I said I would look at cover.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-008a",
+          "doc_id": "DOC-008",
+          "document_date": "2026-08-07",
+          "role": "disputes",
+          "quote": "I agreed two reports were late. I don't agree with the rest of the list.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-008a",
+          "doc_id": "DOC-008",
+          "document_date": "2026-08-07",
+          "role": "disputes",
+          "quote": "You offered to get me cover.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-008a",
+          "doc_id": "DOC-008",
+          "document_date": "2026-08-07",
+          "role": "disputes",
+          "quote": "Nothing was decided about any formal plan.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-008b",
+          "doc_id": "DOC-008",
+          "document_date": "2026-08-10",
+          "role": "qualifies",
+          "quote": "I did say a formal plan was possible if things didn't improve. On cover, I said I would look into it, not that it was approved.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [
+        {
+          "point": "How many late reports Daniel accepted",
+          "accounts": [
+            {
+              "by": "Sarah Mitchell",
+              "account": "Late on several occasions.",
+              "records": [
+                "DOC-007"
+              ]
+            },
+            {
+              "by": "Daniel Reeves",
+              "account": "Two.",
+              "records": [
+                "DOC-008a"
+              ]
+            }
+          ]
+        },
+        {
+          "point": "What was said about a formal plan",
+          "accounts": [
+            {
+              "by": "Sarah Mitchell",
+              "account": "06/08: would move to a plan if no clear improvement. 10/08: said a plan was possible.",
+              "records": [
+                "DOC-007",
+                "DOC-008b"
+              ]
+            },
+            {
+              "by": "Daniel Reeves",
+              "account": "Nothing was decided about a formal plan.",
+              "records": [
+                "DOC-008a"
+              ]
+            }
+          ]
+        },
+        {
+          "point": "What was said about cover",
+          "accounts": [
+            {
+              "by": "Sarah Mitchell",
+              "account": "Would look at or into cover; not approved.",
+              "records": [
+                "DOC-007",
+                "DOC-008b"
+              ]
+            },
+            {
+              "by": "Daniel Reeves",
+              "account": "Sarah offered to get him cover.",
+              "records": [
+                "DOC-008a"
+              ]
+            }
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Sarah's own two accounts differ in strength ('would move' against 'possible').",
+        "Emma Walsh joined at about 10:15 and gives no account in the corpus."
+      ]
+    },
+    {
+      "event_id": "E13",
+      "tier": "supporting",
+      "event_type": "communication",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-08-10",
+        "end": "2026-08-10",
+        "basis": "explicit",
+        "time": "09:30"
+      },
+      "status": "recorded",
+      "description": "Sarah Mitchell tells Daniel Reeves she thinks a formal plan is the fairest approach and will send a draft.",
+      "people": [
+        "Sarah Mitchell",
+        "Daniel Reeves",
+        "Emma Walsh"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-008b",
+          "doc_id": "DOC-008",
+          "document_date": "2026-08-10",
+          "role": "supports",
+          "quote": "I think a plan is the fairest way to set clear expectations.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E14",
+      "tier": "core",
+      "event_type": "document_issued",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-08-12",
+        "end": "2026-08-12",
+        "basis": "explicit"
+      },
+      "status": "recorded",
+      "description": "A draft Performance Improvement Plan is issued, running 17/08/2026 to 25/09/2026.",
+      "people": [
+        "Sarah Mitchell",
+        "Daniel Reeves",
+        "Emma Walsh"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-009",
+          "doc_id": "DOC-009",
+          "document_date": "2026-08-12",
+          "role": "supports",
+          "quote": "| **Draft issued** | 12/08/2026 |",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-009",
+          "doc_id": "DOC-009",
+          "document_date": "2026-08-12",
+          "role": "supports",
+          "quote": "| **Plan period** | 17/08/2026 to 25/09/2026 (six weeks) |",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E15",
+      "tier": "core",
+      "event_type": "meeting",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-08-14",
+        "end": "2026-08-14",
+        "basis": "explicit"
+      },
+      "status": "recorded",
+      "description": "The plan is discussed and signed; Daniel Reeves agrees to work to it while not accepting all the concerns.",
+      "people": [
+        "Daniel Reeves",
+        "Sarah Mitchell"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-009",
+          "doc_id": "DOC-009",
+          "document_date": "2026-08-12",
+          "role": "supports",
+          "quote": "*Discussed at meeting on 14/08/2026. Employee comment added at meeting:*",
+          "written_before_event": true
+        },
+        {
+          "record_id": "DOC-009",
+          "doc_id": "DOC-009",
+          "document_date": "2026-08-12",
+          "role": "supports",
+          "quote": "I don't accept all of the concerns behind it",
+          "written_before_event": true
+        },
+        {
+          "record_id": "DOC-009",
+          "doc_id": "DOC-009",
+          "document_date": "2026-08-12",
+          "role": "supports",
+          "quote": "Signed: D. Reeves 14/08/2026 · S. Mitchell 14/08/2026",
+          "written_before_event": true
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E16",
+      "tier": "supporting",
+      "event_type": "period_start",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-08-17",
+        "end": "2026-08-17",
+        "basis": "explicit"
+      },
+      "status": "recorded",
+      "description": "The six-week plan period starts.",
+      "people": [
+        "Daniel Reeves",
+        "Sarah Mitchell"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-009",
+          "doc_id": "DOC-009",
+          "document_date": "2026-08-12",
+          "role": "supports",
+          "quote": "| **Plan period** | 17/08/2026 to 25/09/2026 (six weeks) |",
+          "written_before_event": true
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E17",
+      "tier": "supporting",
+      "event_type": "training",
+      "event_date": {
+        "kind": "range",
+        "start": "2026-08-17",
+        "end": "2026-09-01",
+        "basis": "inferred",
+        "derivation": "Listed as plan support; reported as useful at the check-in"
+      },
+      "status": "asserted",
+      "description": "Daniel Reeves attends DispatchHub refresher training.",
+      "people": [
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-009",
+          "doc_id": "DOC-009",
+          "document_date": "2026-08-12",
+          "role": "supports",
+          "quote": "DispatchHub refresher training with the vendor.",
+          "written_before_event": true
+        },
+        {
+          "record_id": "DOC-010a",
+          "doc_id": "DOC-010",
+          "document_date": "2026-09-03",
+          "role": "supports",
+          "quote": "Daniel said the refresher training was useful.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": [
+        "Exact training date not stated. The lower bound assumes it followed the plan start."
+      ]
+    },
+    {
+      "event_id": "E18",
+      "tier": "core",
+      "event_type": "meeting",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-01",
+        "end": "2026-09-01",
+        "basis": "inferred",
+        "derivation": "Entry of 03/09: moved 'from last Friday to Tuesday'; DOC-009 lists 28/08"
+      },
+      "status": "recorded",
+      "description": "First plan check-in, moved from 28/08/2026; rosters reported on time and coordinator cover approved.",
+      "people": [
+        "Sarah Mitchell",
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-009",
+          "doc_id": "DOC-009",
+          "document_date": "2026-08-12",
+          "role": "supports",
+          "quote": "Fortnightly check-ins with Sarah Mitchell (28/08, 11/09, 25/09).",
+          "written_before_event": true
+        },
+        {
+          "record_id": "DOC-010a",
+          "doc_id": "DOC-010",
+          "document_date": "2026-09-03",
+          "role": "supports",
+          "quote": "Check-in was moved from last Friday to Tuesday because of the stocktake at Wiri.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-010a",
+          "doc_id": "DOC-010",
+          "document_date": "2026-09-03",
+          "role": "supports",
+          "quote": "Coordinator cover approved for Tuesdays and Thursdays, starting next week.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-019a",
+          "doc_id": "DOC-019",
+          "document_date": "2026-11-06",
+          "role": "qualifies",
+          "quote": "Coordinator support under the plan was late and limited.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [
+        {
+          "point": "Adequacy of coordinator support",
+          "accounts": [
+            {
+              "by": "Sarah Mitchell",
+              "account": "Approved, to start the following week.",
+              "records": [
+                "DOC-010a"
+              ]
+            },
+            {
+              "by": "Rebecca Tane",
+              "account": "Late and limited.",
+              "records": [
+                "DOC-019a"
+              ]
+            }
+          ]
+        }
+      ],
+      "ambiguities": [
+        "No document establishes when, or whether, the cover actually started.",
+        "The date approval was given is not separately stated."
+      ]
+    },
+    {
+      "event_id": "E19",
+      "tier": "core",
+      "event_type": "performance_issue",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-07",
+        "end": "2026-09-07",
+        "basis": "explicit",
+        "time": "11:40 (claimed)"
+      },
+      "status": "disputed",
+      "description": "The weekly report due Monday 07/09/2026 is said by Sarah Mitchell to be late; Daniel Reeves says it was sent at 11:40 am, before the noon deadline.",
+      "people": [
+        "Daniel Reeves",
+        "Sarah Mitchell"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-009",
+          "doc_id": "DOC-009",
+          "document_date": "2026-08-12",
+          "role": "supports",
+          "quote": "Emailed to Head of Operations by 12 noon each Monday",
+          "written_before_event": true
+        },
+        {
+          "record_id": "DOC-010b",
+          "doc_id": "DOC-010",
+          "document_date": "2026-09-11",
+          "role": "supports",
+          "quote": "two of the four reports since the plan began were late, including this week's. Daniel disputed this week's.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-016",
+          "doc_id": "DOC-016",
+          "document_date": "2026-10-05",
+          "role": "disputes",
+          "quote": "My report on 7 September was sent at 11:40 am.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [
+        {
+          "point": "Whether the 07/09 report was late",
+          "accounts": [
+            {
+              "by": "Sarah Mitchell",
+              "account": "Late.",
+              "records": [
+                "DOC-010b"
+              ]
+            },
+            {
+              "by": "Daniel Reeves",
+              "account": "Sent at 11:40 am.",
+              "records": [
+                "DOC-016"
+              ]
+            }
+          ]
+        }
+      ],
+      "ambiguities": [
+        "No copy or send log of the report is in the corpus.",
+        "The other late report is not identified; do not assign it a date."
+      ]
+    },
+    {
+      "event_id": "E20",
+      "tier": "core",
+      "event_type": "meeting",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-11",
+        "end": "2026-09-11",
+        "basis": "explicit"
+      },
+      "status": "partly_disputed",
+      "description": "Second plan check-in: roster accuracy noted as improved; reporting and Bay C variance (2.1%) recorded as below target.",
+      "people": [
+        "Sarah Mitchell",
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-010b",
+          "doc_id": "DOC-010",
+          "document_date": "2026-09-11",
+          "role": "supports",
+          "quote": "Met this afternoon, about 25 minutes. Roster accuracy has improved and I told him so.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-010b",
+          "doc_id": "DOC-010",
+          "document_date": "2026-09-11",
+          "role": "supports",
+          "quote": "Bay C variance 2.1%, above target.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-016",
+          "doc_id": "DOC-016",
+          "document_date": "2026-10-05",
+          "role": "disputes",
+          "quote": "At that check-in Sarah told me things were heading the right way.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [
+        {
+          "point": "Overall message given",
+          "accounts": [
+            {
+              "by": "Sarah Mitchell",
+              "account": "Improvement in rosters; reporting still an issue and variance above target.",
+              "records": [
+                "DOC-010b"
+              ]
+            },
+            {
+              "by": "Daniel Reeves",
+              "account": "Told things were heading the right way.",
+              "records": [
+                "DOC-016"
+              ]
+            }
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E21",
+      "tier": "core",
+      "event_type": "system_action",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-17",
+        "end": "2026-09-17",
+        "basis": "inferred",
+        "time": "14:06 NZST",
+        "derivation": "02:06 UTC converted at UTC+12"
+      },
+      "status": "corroborated",
+      "description": "A scheduled release for consignment NF-CHC-0917 is created under user 'dreeves'.",
+      "people": [
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-012c",
+          "doc_id": "DOC-012",
+          "document_date": "2026-09-22",
+          "role": "supports",
+          "quote": "| 2026-09-17 02:06 | dreeves | SCHEDULE_RELEASE_CREATED | NF-CHC-0917 |",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-015",
+          "doc_id": "DOC-015",
+          "document_date": null,
+          "role": "supports",
+          "quote": "DR said he set the release up as routine on Thursday, as for every Northfield run.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-016",
+          "doc_id": "DOC-016",
+          "document_date": "2026-10-05",
+          "role": "supports",
+          "quote": "I scheduled the release early that afternoon",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": [
+        "'0917' in the reference is the date the order was raised, not evidence of the dispatch date."
+      ]
+    },
+    {
+      "event_id": "E22",
+      "tier": "core",
+      "event_type": "conversation",
+      "event_date": {
+        "kind": "disputed",
+        "start": "2026-09-17",
+        "end": "2026-09-17",
+        "basis": "explicit",
+        "time": "about 14:00, about 14:30 or about 15:30",
+        "derivation": "SM states Thursday 17/09; JP says the day before dispatch. DR only places any exchange in 'that week'."
+      },
+      "status": "partly_disputed",
+      "description": "A conversation between Sarah Mitchell and Daniel Reeves about Northfield and the Bay C count near the loading dock. Its occurrence on 17/09, time and content are contested.",
+      "people": [
+        "Sarah Mitchell",
+        "Daniel Reeves",
+        "James Patel"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-012b",
+          "doc_id": "DOC-012",
+          "document_date": "2026-09-21",
+          "role": "supports",
+          "quote": "I told Daniel on Thursday afternoon to hold it until the Bay C count was signed off.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-013a",
+          "doc_id": "DOC-013",
+          "document_date": "2026-09-23",
+          "role": "supports",
+          "quote": "she gave the instruction verbally near the loading dock at about 3:30 pm on Thursday 17/09/2026",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-014a",
+          "doc_id": "DOC-014",
+          "document_date": "2026-09-29",
+          "role": "supports",
+          "quote": "Out by the dock doors, the day before it went. I'd say about two, before I took my break.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-014a",
+          "doc_id": "DOC-014",
+          "document_date": "2026-09-29",
+          "role": "supports",
+          "quote": "Sarah said something about Northfield and the count.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-014b",
+          "doc_id": "DOC-014",
+          "document_date": "2026-09-30",
+          "role": "corrects",
+          "quote": "it might have been nearer half two than two",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-015",
+          "doc_id": "DOC-015",
+          "document_date": null,
+          "role": "disputes",
+          "quote": "DR said he did not remember any conversation with SM about Northfield that afternoon.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-016",
+          "doc_id": "DOC-016",
+          "document_date": "2026-10-05",
+          "role": "qualifies",
+          "quote": "I may have exchanged a few words with Sarah at the dock that week.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [
+        {
+          "point": "Time",
+          "accounts": [
+            {
+              "by": "Sarah Mitchell",
+              "account": "About 3:30 pm.",
+              "records": [
+                "DOC-013a"
+              ]
+            },
+            {
+              "by": "James Patel",
+              "account": "About 2:00 pm, later possibly nearer 2:30 pm.",
+              "records": [
+                "DOC-014a",
+                "DOC-014b"
+              ]
+            }
+          ]
+        },
+        {
+          "point": "Whether and when it occurred",
+          "accounts": [
+            {
+              "by": "Sarah Mitchell",
+              "account": "Thursday afternoon.",
+              "records": [
+                "DOC-012b"
+              ]
+            },
+            {
+              "by": "Daniel Reeves",
+              "account": "01/10: no recollection that afternoon. 05/10: may have spoken at the dock that week.",
+              "records": [
+                "DOC-015",
+                "DOC-016"
+              ]
+            },
+            {
+              "by": "James Patel",
+              "account": "Occurred the day before dispatch.",
+              "records": [
+                "DOC-014a"
+              ]
+            }
+          ]
+        }
+      ],
+      "ambiguities": [
+        "James corroborates a conversation on the topic, not Sarah's time or an instruction."
+      ]
+    },
+    {
+      "event_id": "E23",
+      "tier": "core",
+      "event_type": "alleged_instruction",
+      "event_date": {
+        "kind": "disputed",
+        "start": "2026-09-17",
+        "end": "2026-09-17",
+        "basis": "explicit",
+        "time": "about 15:30 per Sarah Mitchell",
+        "derivation": "Date of the alleged instruction"
+      },
+      "status": "disputed",
+      "description": "Sarah Mitchell alleges she verbally instructed Daniel Reeves to hold the Northfield consignment until the Bay C count was signed off; Daniel Reeves denies receiving such an instruction.",
+      "people": [
+        "Sarah Mitchell",
+        "Daniel Reeves",
+        "James Patel"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-012b",
+          "doc_id": "DOC-012",
+          "document_date": "2026-09-21",
+          "role": "supports",
+          "quote": "I told Daniel on Thursday afternoon to hold it until the Bay C count was signed off.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-013a",
+          "doc_id": "DOC-013",
+          "document_date": "2026-09-23",
+          "role": "supports",
+          "quote": "Sarah's account is that she gave the instruction verbally",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-014a",
+          "doc_id": "DOC-014",
+          "document_date": "2026-09-29",
+          "role": "qualifies",
+          "quote": "No. I can't say she didn't say it.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-015",
+          "doc_id": "DOC-015",
+          "document_date": null,
+          "role": "supports",
+          "quote": "SM repeated that she told DR to hold the load until the count was signed off.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-016",
+          "doc_id": "DOC-016",
+          "document_date": "2026-10-05",
+          "role": "disputes",
+          "quote": "I was not told to hold the Northfield load.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-017",
+          "doc_id": "DOC-017",
+          "document_date": "2026-10-09",
+          "role": "supports",
+          "quote": "It is more likely than not that I instructed you to hold the consignment.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [
+        {
+          "point": "Whether a hold instruction was given",
+          "accounts": [
+            {
+              "by": "Sarah Mitchell",
+              "account": "Given.",
+              "records": [
+                "DOC-012b",
+                "DOC-013a",
+                "DOC-015",
+                "DOC-017"
+              ]
+            },
+            {
+              "by": "Daniel Reeves",
+              "account": "Not given.",
+              "records": [
+                "DOC-016"
+              ]
+            },
+            {
+              "by": "James Patel",
+              "account": "Did not hear 'hold'; cannot exclude it.",
+              "records": [
+                "DOC-014a"
+              ]
+            }
+          ]
+        }
+      ],
+      "ambiguities": [
+        "DOC-017 is the accuser's own preliminary finding, not independent corroboration."
+      ]
+    },
+    {
+      "event_id": "E24",
+      "tier": "core",
+      "event_type": "phone_call",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-17",
+        "end": "2026-09-17",
+        "basis": "explicit",
+        "time": "15:00 to about 15:52-16:00"
+      },
+      "status": "partly_disputed",
+      "description": "Daniel Reeves is on a call with Coastline Transport during the afternoon.",
+      "people": [
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-011",
+          "doc_id": "DOC-011",
+          "document_date": "2026-09-17",
+          "role": "supports",
+          "quote": "Just off the hour with Coastline.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-015",
+          "doc_id": "DOC-015",
+          "document_date": null,
+          "role": "supports",
+          "quote": "He was on the Coastline call from 3 to 4.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-015",
+          "doc_id": "DOC-015",
+          "document_date": null,
+          "role": "disputes",
+          "quote": "She thought the call had finished early.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-016",
+          "doc_id": "DOC-016",
+          "document_date": "2026-10-05",
+          "role": "supports",
+          "quote": "It ran to about 4.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-018",
+          "doc_id": "DOC-018",
+          "document_date": "2026-10-20",
+          "role": "qualifies",
+          "quote": "the Coastline call log shows you were connected until 3:52 pm",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [
+        {
+          "point": "Whether the call covered 3:30 pm",
+          "accounts": [
+            {
+              "by": "Daniel Reeves",
+              "account": "Yes; ran to about 4.",
+              "records": [
+                "DOC-015",
+                "DOC-016"
+              ]
+            },
+            {
+              "by": "Sarah Mitchell",
+              "account": "01/10: thought it finished early. 20/10: log does not rule out a conversation after 3:52 or earlier.",
+              "records": [
+                "DOC-015",
+                "DOC-018"
+              ]
+            }
+          ]
+        }
+      ],
+      "ambiguities": [
+        "The call log itself is not in the corpus; its content is reported second-hand in DOC-018."
+      ]
+    },
+    {
+      "event_id": "E25",
+      "tier": "core",
+      "event_type": "communication",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-17",
+        "end": "2026-09-17",
+        "basis": "explicit",
+        "time": "16:08"
+      },
+      "status": "recorded",
+      "description": "Daniel Reeves emails the operations team, copying Sarah Mitchell, that Northfield is set for the early slot and the Bay C count is unfinished.",
+      "people": [
+        "Daniel Reeves",
+        "Sarah Mitchell"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-011",
+          "doc_id": "DOC-011",
+          "document_date": "2026-09-17",
+          "role": "supports",
+          "quote": "**Northfield** (Christchurch) is set for the usual early slot.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-011",
+          "doc_id": "DOC-011",
+          "document_date": "2026-09-17",
+          "role": "supports",
+          "quote": "**Bay C** count still to be finished.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-016",
+          "doc_id": "DOC-016",
+          "document_date": "2026-10-05",
+          "role": "qualifies",
+          "quote": "Nobody replied or told me to stop it.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": [
+        "The email does not mention a hold. No document shows whether Sarah read it before dispatch."
+      ]
+    },
+    {
+      "event_id": "E28",
+      "tier": "core",
+      "event_type": "status",
+      "event_date": {
+        "kind": "range",
+        "start": "2026-09-17",
+        "end": "2026-09-18",
+        "basis": "inferred",
+        "derivation": "Count unfinished when James left on 17/09; no sign-off against the reference in the 22/09 export"
+      },
+      "status": "corroborated",
+      "description": "The Bay C cycle count was not finished or signed off before the consignment was released.",
+      "people": [
+        "Daniel Reeves",
+        "James Patel",
+        "Sarah Mitchell"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-011",
+          "doc_id": "DOC-011",
+          "document_date": "2026-09-17",
+          "role": "supports",
+          "quote": "**Bay C** count still to be finished.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-012b",
+          "doc_id": "DOC-012",
+          "document_date": "2026-09-21",
+          "role": "supports",
+          "quote": "the count was never signed",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-012c",
+          "doc_id": "DOC-012",
+          "document_date": "2026-09-22",
+          "role": "supports",
+          "quote": "No hold flag or cycle count sign-off shows against this reference.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-014a",
+          "doc_id": "DOC-014",
+          "document_date": "2026-09-29",
+          "role": "supports",
+          "quote": "Not when I left the day before.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-015",
+          "doc_id": "DOC-015",
+          "document_date": null,
+          "role": "qualifies",
+          "quote": "loads regularly go while counts in other locations are open",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E26",
+      "tier": "core",
+      "event_type": "system_action",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-18",
+        "end": "2026-09-18",
+        "basis": "inferred",
+        "time": "05:52 NZST",
+        "derivation": "17/09 17:52 UTC converted at UTC+12"
+      },
+      "status": "recorded",
+      "description": "The release of NF-CHC-0917 is executed and recorded under user 'dreeves'.",
+      "people": [
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-012c",
+          "doc_id": "DOC-012",
+          "document_date": "2026-09-22",
+          "role": "supports",
+          "quote": "| 2026-09-17 17:52 | dreeves | RELEASE_EXECUTED | NF-CHC-0917 |",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-014a",
+          "doc_id": "DOC-014",
+          "document_date": "2026-09-29",
+          "role": "qualifies",
+          "quote": "I think if it's scheduled, DispatchHub puts the name of whoever set it up on the release",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-015",
+          "doc_id": "DOC-015",
+          "document_date": null,
+          "role": "supports",
+          "quote": "He did not release anything on Friday morning and was not on site until 7:30.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-016",
+          "doc_id": "DOC-016",
+          "document_date": "2026-10-05",
+          "role": "supports",
+          "quote": "The system carried it out the next morning.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": [
+        "The user name does not by itself show a manual action that morning. James's explanation of attribution is tentative and unverified."
+      ]
+    },
+    {
+      "event_id": "E27",
+      "tier": "core",
+      "event_type": "dispatch",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-18",
+        "end": "2026-09-18",
+        "basis": "explicit",
+        "time": "06:41 NZST",
+        "derivation": "DOC-013a states the date and corrects DOC-012b; time converted from 17/09 18:41 UTC"
+      },
+      "status": "corroborated",
+      "description": "The Northfield consignment leaves the premises.",
+      "people": [
+        "James Patel",
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-012b",
+          "doc_id": "DOC-012",
+          "document_date": "2026-09-21",
+          "role": "superseded",
+          "quote": "the Christchurch load that went out on Thursday 17/09",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-012c",
+          "doc_id": "DOC-012",
+          "document_date": "2026-09-22",
+          "role": "supports",
+          "quote": "| 2026-09-17 18:41 | gate01 | VEHICLE_DEPARTED | NF-CHC-0917 |",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-013a",
+          "doc_id": "DOC-013",
+          "document_date": "2026-09-23",
+          "role": "corrects",
+          "quote": "Please note that the email of 21/09 gave the departure date as 17/09. That was incorrect.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-014a",
+          "doc_id": "DOC-014",
+          "document_date": "2026-09-29",
+          "role": "supports",
+          "quote": "was gone around half six, quarter to seven",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": [
+        "The 17/09 departure date in DOC-012b is expressly corrected and is not a live conflict.",
+        "A reader who does not convert UTC will wrongly place departure on 17/09."
+      ]
+    },
+    {
+      "event_id": "E29",
+      "tier": "core",
+      "event_type": "delivery",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-19",
+        "end": "2026-09-19",
+        "basis": "inferred",
+        "derivation": "'on Saturday', written Monday 21/09"
+      },
+      "status": "corroborated",
+      "description": "Northfield's Christchurch store signs for the delivery 'subject to count'.",
+      "people": [
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-012a",
+          "doc_id": "DOC-012",
+          "document_date": "2026-09-21",
+          "role": "supports",
+          "quote": "Our Christchurch store signed for your delivery on Saturday \"subject to count\".",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-016",
+          "doc_id": "DOC-016",
+          "document_date": "2026-10-05",
+          "role": "supports",
+          "quote": "Northfield signed on Saturday.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E30",
+      "tier": "core",
+      "event_type": "complaint",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-21",
+        "end": "2026-09-21",
+        "basis": "explicit",
+        "time": "08:15"
+      },
+      "status": "disputed",
+      "description": "Northfield Grocers reports being 38 cartons short of the 220 invoiced.",
+      "people": [
+        "Northfield Grocers",
+        "Sarah Mitchell",
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-012a",
+          "doc_id": "DOC-012",
+          "document_date": "2026-09-21",
+          "role": "supports",
+          "quote": "we are 38 cartons short of the 220 invoiced",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-016",
+          "doc_id": "DOC-016",
+          "document_date": "2026-10-05",
+          "role": "qualifies",
+          "quote": "The shortage could have happened in transit or at their end.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-018",
+          "doc_id": "DOC-018",
+          "document_date": "2026-10-20",
+          "role": "qualifies",
+          "quote": "Coastline has told us its records show a sealed load but no carton count.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [
+        {
+          "point": "Where the shortage arose",
+          "accounts": [
+            {
+              "by": "Employer",
+              "account": "Treated as following from release without a signed count.",
+              "records": [
+                "DOC-018"
+              ]
+            },
+            {
+              "by": "Daniel Reeves",
+              "account": "Could have arisen in transit or at Northfield.",
+              "records": [
+                "DOC-016"
+              ]
+            }
+          ]
+        }
+      ],
+      "ambiguities": [
+        "The documents do not establish where or how the cartons went missing.",
+        "The discovery date is 21/09 ('this morning'), after delivery on 19/09."
+      ]
+    },
+    {
+      "event_id": "E31",
+      "tier": "core",
+      "event_type": "communication",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-21",
+        "end": "2026-09-21",
+        "basis": "explicit",
+        "time": "10:47"
+      },
+      "status": "recorded",
+      "description": "Sarah Mitchell reports the shortage and the alleged disregarded instruction to Emma Walsh, estimating a credit of about $4,800.",
+      "people": [
+        "Sarah Mitchell",
+        "Emma Walsh"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-012b",
+          "doc_id": "DOC-012",
+          "document_date": "2026-09-21",
+          "role": "supports",
+          "quote": "We're likely up for a credit of around $4,800.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E32",
+      "tier": "supporting",
+      "event_type": "evidence_gathering",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-22",
+        "end": "2026-09-22",
+        "basis": "explicit",
+        "time": "15:25"
+      },
+      "status": "recorded",
+      "description": "James Patel sends the DispatchHub audit export to Sarah Mitchell and Emma Walsh.",
+      "people": [
+        "James Patel",
+        "Sarah Mitchell",
+        "Emma Walsh"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-012c",
+          "doc_id": "DOC-012",
+          "document_date": "2026-09-22",
+          "role": "supports",
+          "quote": "here is the DispatchHub audit export for the consignment",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E33",
+      "tier": "core",
+      "event_type": "communication",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-23",
+        "end": "2026-09-23",
+        "basis": "explicit"
+      },
+      "status": "recorded",
+      "description": "Daniel Reeves is invited to a disciplinary investigation meeting set for 29/09/2026 and told dismissal is a possible outcome.",
+      "people": [
+        "Emma Walsh",
+        "Daniel Reeves",
+        "Sarah Mitchell"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-013a",
+          "doc_id": "DOC-013",
+          "document_date": "2026-09-23",
+          "role": "supports",
+          "quote": "**Invitation to disciplinary investigation meeting**",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-013a",
+          "doc_id": "DOC-013",
+          "document_date": "2026-09-23",
+          "role": "supports",
+          "quote": "could result in disciplinary action up to and including dismissal",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E34",
+      "tier": "core",
+      "event_type": "process_change",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-23",
+        "end": "2026-09-23",
+        "basis": "explicit"
+      },
+      "status": "recorded",
+      "description": "The performance improvement plan is paused and the 25/09 check-in cancelled.",
+      "people": [
+        "Emma Walsh",
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-013a",
+          "doc_id": "DOC-013",
+          "document_date": "2026-09-23",
+          "role": "supports",
+          "quote": "the check-in set for 25/09 will not go ahead and the performance improvement plan is paused",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E35",
+      "tier": "supporting",
+      "event_type": "rescheduling",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-25",
+        "end": "2026-09-25",
+        "basis": "explicit",
+        "time": "11:02"
+      },
+      "status": "recorded",
+      "description": "The investigation meeting is moved from 29/09 to 01/10/2026 because Rebecca Tane is unavailable.",
+      "people": [
+        "Emma Walsh",
+        "Daniel Reeves",
+        "Rebecca Tane"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-013b",
+          "doc_id": "DOC-013",
+          "document_date": "2026-09-25",
+          "role": "supports",
+          "quote": "As Rebecca can't make Tuesday, we will meet on Thursday 01/10 at 1:00 pm instead.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E36",
+      "tier": "core",
+      "event_type": "interview",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-28",
+        "end": "2026-09-28",
+        "basis": "explicit"
+      },
+      "status": "recorded",
+      "description": "Emma Walsh interviews James Patel; notes are typed on 29/09.",
+      "people": [
+        "James Patel",
+        "Emma Walsh"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-014a",
+          "doc_id": "DOC-014",
+          "document_date": "2026-09-29",
+          "role": "supports",
+          "quote": "**Interview held:** Monday 28/09/2026",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-014a",
+          "doc_id": "DOC-014",
+          "document_date": "2026-09-29",
+          "role": "supports",
+          "quote": "**Typed up:** 29/09/2026",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E37",
+      "tier": "supporting",
+      "event_type": "correction",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-09-30",
+        "end": "2026-09-30",
+        "basis": "explicit",
+        "time": "08:12"
+      },
+      "status": "recorded",
+      "description": "James Patel confirms the interview notes, adding that the conversation may have been nearer 2:30 pm.",
+      "people": [
+        "James Patel",
+        "Emma Walsh"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-014b",
+          "doc_id": "DOC-014",
+          "document_date": "2026-09-30",
+          "role": "supports",
+          "quote": "Read the notes, they're fine.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E38",
+      "tier": "core",
+      "event_type": "meeting",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-10-01",
+        "end": "2026-10-01",
+        "basis": "explicit",
+        "time": "13:05 to 14:10"
+      },
+      "status": "recorded",
+      "description": "Investigation meeting; Daniel Reeves gives his account, Rebecca Tane questions Sarah Mitchell's dual role and asks for witness statements.",
+      "people": [
+        "Daniel Reeves",
+        "Rebecca Tane",
+        "Sarah Mitchell",
+        "Emma Walsh"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-015",
+          "doc_id": "DOC-015",
+          "document_date": null,
+          "role": "supports",
+          "quote": "**Date of meeting:** 01/10/2026, 1:05 pm – 2:10 pm",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-015",
+          "doc_id": "DOC-015",
+          "document_date": null,
+          "role": "supports",
+          "quote": "RT asked why SM was both the source of the allegation and a participant in deciding it. EW said she would consider this.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-015",
+          "doc_id": "DOC-015",
+          "document_date": null,
+          "role": "supports",
+          "quote": "RT asked for any witness statements. EW agreed to send them.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": [
+        "Notes are a summary, not verbatim. No document records a later answer to the dual-role question."
+      ]
+    },
+    {
+      "event_id": "E39",
+      "tier": "supporting",
+      "event_type": "disclosure",
+      "event_date": {
+        "kind": "range",
+        "start": "2026-10-01",
+        "end": "2026-10-05",
+        "basis": "inferred",
+        "derivation": "Agreed at the 01/10 meeting; read by 05/10"
+      },
+      "status": "asserted",
+      "description": "Daniel Reeves receives and reads James Patel's statement.",
+      "people": [
+        "Daniel Reeves",
+        "Emma Walsh"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-015",
+          "doc_id": "DOC-015",
+          "document_date": null,
+          "role": "supports",
+          "quote": "EW agreed to send them.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-016",
+          "doc_id": "DOC-016",
+          "document_date": "2026-10-05",
+          "role": "supports",
+          "quote": "I have now read James's statement.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E40",
+      "tier": "core",
+      "event_type": "communication",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-10-05",
+        "end": "2026-10-05",
+        "basis": "explicit",
+        "time": "16:38"
+      },
+      "status": "recorded",
+      "description": "Daniel Reeves sends his written response denying a hold instruction and disputing the 11/09 check-in note.",
+      "people": [
+        "Daniel Reeves",
+        "Emma Walsh",
+        "Rebecca Tane",
+        "Sarah Mitchell"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-015",
+          "doc_id": "DOC-015",
+          "document_date": null,
+          "role": "supports",
+          "quote": "DR to provide any written response by close of business next Monday.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-016",
+          "doc_id": "DOC-016",
+          "document_date": "2026-10-05",
+          "role": "supports",
+          "quote": "**Subject:** My response",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E41",
+      "tier": "core",
+      "event_type": "preliminary_decision",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-10-09",
+        "end": "2026-10-09",
+        "basis": "explicit"
+      },
+      "status": "recorded",
+      "description": "Sarah Mitchell issues preliminary findings proposing termination, with comments due by 5:00 pm on 16/10/2026.",
+      "people": [
+        "Sarah Mitchell",
+        "Daniel Reeves",
+        "Rebecca Tane"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-017",
+          "doc_id": "DOC-017",
+          "document_date": "2026-10-09",
+          "role": "supports",
+          "quote": "My proposed outcome is **termination of your employment**. This is not a final decision.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-017",
+          "doc_id": "DOC-017",
+          "document_date": "2026-10-09",
+          "role": "supports",
+          "quote": "by **5:00 pm on Friday 16/10/2026**",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-017",
+          "doc_id": "DOC-017",
+          "document_date": "2026-10-09",
+          "role": "supports",
+          "quote": "I am also mindful of the concerns addressed in your performance improvement plan.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-019a",
+          "doc_id": "DOC-019",
+          "document_date": "2026-11-06",
+          "role": "disputes",
+          "quote": "Performance matters were taken into account although the plan had been paused and never completed.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-019a",
+          "doc_id": "DOC-019",
+          "document_date": "2026-11-06",
+          "role": "disputes",
+          "quote": "The person who says she gave the instruction also investigated it and decided the outcome.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [
+        {
+          "point": "Fairness of the process",
+          "accounts": [
+            {
+              "by": "Sarah Mitchell",
+              "account": "Relies on the investigation and is mindful of plan concerns.",
+              "records": [
+                "DOC-017"
+              ]
+            },
+            {
+              "by": "Rebecca Tane",
+              "account": "Accuser decided the outcome; paused plan matters were taken into account.",
+              "records": [
+                "DOC-019a"
+              ]
+            }
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E42",
+      "tier": "supporting",
+      "event_type": "finance",
+      "event_date": {
+        "kind": "unknown",
+        "start": null,
+        "end": "2026-10-09",
+        "basis": "inferred",
+        "derivation": "Confirmed by the time of DOC-017"
+      },
+      "status": "recorded",
+      "description": "Finance confirms a credit to Northfield of $3,960, replacing the earlier $4,800 estimate.",
+      "people": [
+        "Sarah Mitchell"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-012b",
+          "doc_id": "DOC-012",
+          "document_date": "2026-09-21",
+          "role": "superseded",
+          "quote": "credit of around $4,800",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-017",
+          "doc_id": "DOC-017",
+          "document_date": "2026-10-09",
+          "role": "corrects",
+          "quote": "Finance has confirmed a credit to Northfield of $3,960, which replaces the earlier estimate.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": [
+        "The credit note is listed as enclosed but is not in the corpus."
+      ]
+    },
+    {
+      "event_id": "E43",
+      "tier": "supporting",
+      "event_type": "communication",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-10-16",
+        "end": "2026-10-16",
+        "basis": "explicit"
+      },
+      "status": "asserted",
+      "description": "Rebecca Tane sends a letter in response before the final decision.",
+      "people": [
+        "Rebecca Tane",
+        "Sarah Mitchell"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-018",
+          "doc_id": "DOC-018",
+          "document_date": "2026-10-20",
+          "role": "supports",
+          "quote": "and for her letter of 16/10",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": [
+        "The letter is not in the corpus; its contents are not established."
+      ]
+    },
+    {
+      "event_id": "E44",
+      "tier": "core",
+      "event_type": "meeting",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-10-19",
+        "end": "2026-10-19",
+        "basis": "inferred",
+        "derivation": "'yesterday' in the letter of 20/10"
+      },
+      "status": "recorded",
+      "description": "Daniel Reeves and Rebecca Tane meet the employer to give comments on the proposed outcome.",
+      "people": [
+        "Sarah Mitchell",
+        "Daniel Reeves",
+        "Rebecca Tane"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-017",
+          "doc_id": "DOC-017",
+          "document_date": "2026-10-09",
+          "role": "supports",
+          "quote": "We are happy to meet the following Monday to hear them.",
+          "written_before_event": true
+        },
+        {
+          "record_id": "DOC-018",
+          "doc_id": "DOC-018",
+          "document_date": "2026-10-20",
+          "role": "supports",
+          "quote": "Thank you for meeting with us yesterday with Ms Tane",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E45",
+      "tier": "core",
+      "event_type": "termination",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-10-20",
+        "end": "2026-10-20",
+        "basis": "explicit"
+      },
+      "status": "recorded",
+      "description": "Daniel Reeves' employment is terminated with effect the same day, with four weeks' pay in lieu of notice.",
+      "people": [
+        "Sarah Mitchell",
+        "Daniel Reeves"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-018",
+          "doc_id": "DOC-018",
+          "document_date": "2026-10-20",
+          "role": "supports",
+          "quote": "My decision is to terminate your employment.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-018",
+          "doc_id": "DOC-018",
+          "document_date": "2026-10-20",
+          "role": "supports",
+          "quote": "the Company will pay you four weeks in lieu of notice. Your employment ends today.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E46",
+      "tier": "core",
+      "event_type": "personal_grievance",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-11-06",
+        "end": "2026-11-06",
+        "basis": "explicit"
+      },
+      "status": "corroborated",
+      "description": "Rebecca Tane raises a personal grievance for unjustified dismissal and unjustified disadvantage, and requests the personnel file and records.",
+      "people": [
+        "Rebecca Tane",
+        "Daniel Reeves",
+        "Emma Walsh"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-019a",
+          "doc_id": "DOC-019",
+          "document_date": "2026-11-06",
+          "role": "supports",
+          "quote": "Mr Reeves raises a personal grievance for unjustified dismissal and unjustified disadvantage.",
+          "written_before_event": false
+        },
+        {
+          "record_id": "DOC-019b",
+          "doc_id": "DOC-019",
+          "document_date": "2026-11-11",
+          "role": "supports",
+          "quote": "We acknowledge your letter received last Friday.",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    },
+    {
+      "event_id": "E47",
+      "tier": "core",
+      "event_type": "communication",
+      "event_date": {
+        "kind": "exact",
+        "start": "2026-11-11",
+        "end": "2026-11-11",
+        "basis": "explicit",
+        "time": "15:17"
+      },
+      "status": "recorded",
+      "description": "Emma Walsh responds that the employer does not accept the dismissal or earlier action was unjustified and is willing to attend mediation.",
+      "people": [
+        "Emma Walsh",
+        "Rebecca Tane"
+      ],
+      "sources": [
+        {
+          "record_id": "DOC-019b",
+          "doc_id": "DOC-019",
+          "document_date": "2026-11-11",
+          "role": "supports",
+          "quote": "The Company does not accept that the dismissal or any earlier action was unjustified. We are willing to attend mediation",
+          "written_before_event": false
+        }
+      ],
+      "conflicts": [],
+      "ambiguities": []
+    }
+  ]
+}

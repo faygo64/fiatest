@@ -1,0 +1,15 @@
+{
+  "pageNum": 1,
+  "textItems": [
+    { "text": "CONFIDENTIAL - Matter 2024/118", "x": 72, "y": 23, "width": 155, "height": 11 },
+    { "text": "The employee started on 3 March 2024.", "x": 72, "y": 61, "width": 213, "height": 13 },
+    { "text": "Page 1 of 3", "x": 72, "y": 743, "width": 51, "height": 11 }
+  ],
+  "blocks": [
+    {
+      "kind": "paragraph",
+      "bbox": { "x": 72, "y": 61, "width": 213, "height": 13 },
+      "textItemIndices": [1]
+    }
+  ]
+}

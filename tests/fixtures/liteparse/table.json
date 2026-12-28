@@ -1,0 +1,50 @@
+{
+  "pageNum": 1,
+  "textItems": [
+    {
+      "text": "# Expectation",
+      "x": 55.6,
+      "y": 240.2,
+      "width": 79.5,
+      "height": 11.1,
+      "words": [
+        { "text": "#", "x": 55.6, "y": 240.2, "width": 8.0, "height": 11.1 },
+        { "text": "Expectation", "x": 71.6, "y": 240.2, "width": 63.5, "height": 11.1 }
+      ]
+    },
+    { "text": "Measure", "x": 191.3, "y": 240.2, "width": 48, "height": 11.1 },
+    { "text": "Ratin", "x": 213.1, "y": 221.4, "width": 28.3, "height": 11.1 },
+    { "text": "g", "x": 213.1, "y": 235.2, "width": 6.8, "height": 11.1 }
+  ],
+  "blocks": [
+    {
+      "kind": "merged_table",
+      "bbox": { "x": 51.4, "y": 236.3, "width": 477.4, "height": 40 },
+      "textItemIndices": [0, 1, 2, 3],
+      "rows": [
+        [
+          {
+            "bbox": { "x": 51.4, "y": 236.3, "width": 16.2, "height": 18.8 },
+            "textItemIndices": [0]
+          },
+          {
+            "bbox": { "x": 67.6, "y": 236.3, "width": 119.7, "height": 18.8 },
+            "textItemIndices": [0]
+          },
+          {
+            "bbox": { "x": 187.3, "y": 236.3, "width": 341.5, "height": 18.8 },
+            "textItemIndices": [1]
+          }
+        ],
+        [
+          {
+            "bbox": { "x": 209.1, "y": 217.6, "width": 39.4, "height": 32.6 },
+            "colspan": 1,
+            "rowspan": 1,
+            "textItemIndices": [2, 3]
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "pageNum": 1,
+  "textItems": [
+    { "text": "Employment Agreement", "x": 72, "y": 56, "width": 193, "height": 20 },
+    { "text": "The employee started on 3 March 2024.", "x": 72, "y": 89, "width": 213, "height": 13 },
+    { "text": "Notice period is four weeks.", "x": 72, "y": 107, "width": 147, "height": 13 }
+  ],
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 1,
+      "bbox": { "x": 72, "y": 56, "width": 193, "height": 20 },
+      "textItemIndices": [0]
+    },
+    {
+      "kind": "paragraph",
+      "bbox": { "x": 72, "y": 89, "width": 213, "height": 31 },
+      "textItemIndices": [1, 2]
+    }
+  ]
+}

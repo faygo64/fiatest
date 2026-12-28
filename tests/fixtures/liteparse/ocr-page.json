@@ -1,0 +1,48 @@
+{
+  "pageNum": 1,
+  "textItems": [
+    {
+      "text": "Employment Agreement",
+      "x": 73.4,
+      "y": 59.0,
+      "width": 191.5,
+      "height": 16.8,
+      "confidence": 0.96
+    },
+    {
+      "text": "The employee started",
+      "x": 72,
+      "y": 91.2,
+      "width": 115.2,
+      "height": 11.5,
+      "confidence": 0.963
+    },
+    {
+      "text": "on",
+      "x": 191.5,
+      "y": 93.1,
+      "width": 12.5,
+      "height": 6.7,
+      "confidence": 0.958
+    },
+    {
+      "text": "3 March 2024.",
+      "x": 208.3,
+      "y": 91.2,
+      "width": 75.4,
+      "height": 8.6,
+      "confidence": 0.967
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 1,
+      "textItemIndices": [0]
+    },
+    {
+      "kind": "paragraph",
+      "textItemIndices": [1, 2, 3]
+    }
+  ]
+}
